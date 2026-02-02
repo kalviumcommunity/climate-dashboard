@@ -1,15 +1,15 @@
 import { NextRequest } from "next/server";
 import { sendSuccess, sendNotFoundError, sendError } from "@/utils/responseHandler";
 import { mockSensorReadings } from "@/data/mockData";
-import { SensorReading } from "@/types";
+
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const reading = mockSensorReadings.find((r) => r.id === params.id);
-    
+
     if (!reading) {
       return sendNotFoundError("Sensor reading not found");
     }
@@ -21,12 +21,12 @@ export async function GET(
 }
 
 export async function DELETE(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const readingIndex = mockSensorReadings.findIndex((r) => r.id === params.id);
-    
+
     if (readingIndex === -1) {
       return sendNotFoundError("Sensor reading not found");
     }

@@ -4,12 +4,12 @@ import { mockWeatherStations } from "@/data/mockData";
 import { WeatherStation } from "@/types";
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const station = mockWeatherStations.find((s) => s.id === params.id);
-    
+
     if (!station) {
       return sendNotFoundError("Weather station not found");
     }
@@ -27,7 +27,7 @@ export async function PUT(
   try {
     const body = await request.json();
     const stationIndex = mockWeatherStations.findIndex((s) => s.id === params.id);
-    
+
     if (stationIndex === -1) {
       return sendNotFoundError("Weather station not found");
     }
@@ -68,12 +68,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const stationIndex = mockWeatherStations.findIndex((s) => s.id === params.id);
-    
+
     if (stationIndex === -1) {
       return sendNotFoundError("Weather station not found");
     }
