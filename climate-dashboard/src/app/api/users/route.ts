@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { sendSuccess, sendValidationError } from "@/utils/responseHandler";
 import { mockUsers } from "@/data/mockData";
 import { User, PaginationParams, FilterParams } from "@/types";
@@ -54,16 +54,16 @@ export async function GET(request: NextRequest) {
 
     const { data, total, totalPages } = paginateResults(
       filteredUsers,
-      pagination.page,
-      pagination.limit
+      pagination.page!,
+      pagination.limit!
     );
 
     return sendSuccess(
       data,
       "Users retrieved successfully",
       {
-        page: pagination.page,
-        limit: pagination.limit,
+        page: pagination.page!,
+        limit: pagination.limit!,
         total,
         totalPages,
       }

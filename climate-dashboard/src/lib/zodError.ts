@@ -7,7 +7,7 @@ export function handleZodError(error: unknown) {
       {
         success: false,
         message: "Validation Error",
-        errors: error.errors.map((e) => ({
+        errors: error.issues.map((e) => ({
           field: e.path[0],
           message: e.message,
         })),

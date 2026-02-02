@@ -53,6 +53,24 @@ export async function PUT(
     }
 
 
+
+    const updatedUser: User = {
+      ...existingUser,
+      username: username || existingUser.username,
+      email: email || existingUser.email,
+      role: role || existingUser.role,
+
+
+    };
+
+    mockUsers[userIndex] = updatedUser;
+
+    return sendSuccess(updatedUser, "User updated successfully");
+  } catch (error) {
+    return sendError("Failed to update user");
+  }
+}
+
 // DELETE /api/users/[id]
 export async function DELETE(
   _request: NextRequest,

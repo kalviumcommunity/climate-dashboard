@@ -4,12 +4,12 @@ import { mockSensorAlerts } from "@/data/mockData";
 import { SensorAlert } from "@/types";
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const alert = mockSensorAlerts.find((a) => a.id === params.id);
-    
+
     if (!alert) {
       return sendNotFoundError("Sensor alert not found");
     }
@@ -27,7 +27,7 @@ export async function PUT(
   try {
     const body = await request.json();
     const alertIndex = mockSensorAlerts.findIndex((a) => a.id === params.id);
-    
+
     if (alertIndex === -1) {
       return sendNotFoundError("Sensor alert not found");
     }
@@ -56,12 +56,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const alertIndex = mockSensorAlerts.findIndex((a) => a.id === params.id);
-    
+
     if (alertIndex === -1) {
       return sendNotFoundError("Sensor alert not found");
     }

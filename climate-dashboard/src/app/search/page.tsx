@@ -25,7 +25,6 @@ export default function SearchPage() {
   const onSubmit = (data: SearchFormData) => {
     const sanitizedCity = sanitizeInput(data.city);
 
-    // Before / After proof (important for Kalvium)
     console.log("Raw input:", data.city);
     console.log("Sanitized input:", sanitizedCity);
 
